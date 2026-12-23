@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   getAdminOrders,
@@ -35,25 +35,57 @@ export default function Dashboard() {
   });
   const navigate = useNavigate();
 
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
+  try {
+    const [ordersRes, productsRes] = await Promise.all([
+      getAdminOrders(),
+      getProducts(),
+    ]);
+
+    setOrders(ordersRes.data);
+    setProducts(productsRes.data);
+  } catch (err) {
+    if (err.response?.status === 401 || err.response?.status === 403) {
+      localStorage.removeItem('matcharea_token');
+      navigate('/admin');
+    } else {
+      console.error('Gagal mengambil data dashboard:', err);
+    }
+  }
+}, [navigate]);
+
+useEffect(() => {
+  let active = true;
+
+  const loadData = async () => {
     try {
       const [ordersRes, productsRes] = await Promise.all([
         getAdminOrders(),
         getProducts(),
       ]);
-      setOrders(ordersRes.data);
-      setProducts(productsRes.data);
+
+      if (active) {
+        setOrders(ordersRes.data);
+        setProducts(productsRes.data);
+      }
     } catch (err) {
+      if (!active) return;
+
       if (err.response?.status === 401 || err.response?.status === 403) {
         localStorage.removeItem('matcharea_token');
         navigate('/admin');
+      } else {
+        console.error('Gagal mengambil data dashboard:', err);
       }
     }
   };
 
-  useEffect(() => {
-    fetchData();
-  }, []);
+  loadData();
+
+  return () => {
+    active = false;
+  };
+}, [navigate]);
 
   const handleLogout = () => {
     localStorage.removeItem('matcharea_token');

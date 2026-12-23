@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Sparkles, Check, ShoppingBag } from 'lucide-react';
 
 const GRADES = [
@@ -41,15 +41,11 @@ export default function MatchaBuilder({ onAddCustom }) {
   const [sweetness, setSweetness] = useState(SWEETNESS[0]);
   const [ice, setIce] = useState(ICE_LEVELS[0]);
 
-  const [priceKey, setPriceKey] = useState(0);
+
   const [justAdded, setJustAdded] = useState(false);
 
   const totalPrice = grade.price + milk.extra;
 
-  // Memicu animasi pop pada angka total harga setiap kali harga berubah
-  useEffect(() => {
-    setPriceKey((prev) => prev + 1);
-  }, [totalPrice]);
 
   const formatRupiah = (price) =>
     new Intl.NumberFormat('id-ID', {
@@ -270,7 +266,7 @@ export default function MatchaBuilder({ onAddCustom }) {
             <div className="border-t border-white/15 pt-4 flex items-center justify-between">
               <span className="text-sm text-white/75">Total Harga</span>
               <span
-                key={priceKey}
+                key={totalPrice}
                 className="font-serif text-2xl font-bold text-sage-light animate-price-pop inline-block"
               >
                 {formatRupiah(totalPrice)}

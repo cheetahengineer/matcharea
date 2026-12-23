@@ -176,3 +176,30 @@ This project was developed as a portfolio project to demonstrate practical skill
 ## Repository
 
 [GitHub - Matcharea](https://github.com/cheetahengineer/matcharea)
+## Application Screenshots
+
+The following screenshots showcase Matcharea's main features, user interface, and administrative dashboard.
+
+### 1. Homepage
+![Matcharea Homepage](docs/Porto-Matcharea/Homepage.png)
+
+### 2. Best Seller
+![Best Seller Section](docs/Porto-Matcharea/BestSeller.png)
+
+### 3. Our Menu
+![Our Menu](docs/Porto-Matcharea/OurMenu.png)
+
+### 4. Matcha Lab
+![Matcha Lab](docs/Porto-Matcharea/MatchaLab.png)
+
+### 5. Branding
+![Matcharea Branding](docs/Porto-Matcharea/Branding.png)
+
+### 6. Contact
+![Contact Section](docs/Porto-Matcharea/Contact.png)
+
+### 7. Admin Login
+![Admin Login](docs/Porto-Matcharea/LoginAdmin.png)
+
+### 8. Admin Dashboard
+![Admin Dashboard](docs/Porto-Matcharea/Dashboard.png)
